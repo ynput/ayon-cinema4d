@@ -34,6 +34,10 @@ def open_file(filepath):
     return c4d.documents.LoadFile(filepath)
 
 
+def new_file():
+    c4d.CallCommand(12094)  # new
+
+
 def current_file() -> str:
     doc = c4d.documents.GetActiveDocument()
     doc_root = doc.GetDocumentPath()
