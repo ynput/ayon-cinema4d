@@ -3,9 +3,11 @@ from ayon_server.settings import BaseSettingsModel, SettingsField
 
 class BasicEnabledStatesModel(BaseSettingsModel):
     enabled: bool = SettingsField(
+        False,
         title="Enabled", description="Whether the plug-in is enabled"
     )
     optional: bool = SettingsField(
+        False,
         title="Optional",
         description=(
             "If the plug-in is enabled, this defines whether it can be "
@@ -13,6 +15,7 @@ class BasicEnabledStatesModel(BaseSettingsModel):
         ),
     )
     active: bool = SettingsField(
+        False,
         title="Active",
         description=(
             "If the plug-in is optional, this defines the default "
