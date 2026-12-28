@@ -75,6 +75,8 @@ class CameraLoader(plugin.Cinema4DLoader):
         """
 
         protection_tag = c4d.BaseTag(c4d.Tprotection)
+        # The Alembic animation is applied by a tag, which counts as expression
+        protection_tag[c4d.PROTECTION_ALLOW_EXPRESSIONS] = True
         camera.InsertTag(protection_tag)
         self.log.debug("Added a protection tag to camera '%s'", camera.GetName())
 
@@ -132,6 +134,9 @@ class CameraLoader(plugin.Cinema4DLoader):
             camera.SetName(str(camera_name))
         if camera_tags:
             for tag in camera_tags:
+                # Would keep playing the animation of the previous version
+                if tag.CheckType(c4d.Talembicmorphtag):
+                    continue
                 camera.InsertTag(tag)
 
         # Set the camera as the active camera
