@@ -19,6 +19,7 @@ from ayon_core.pipeline import (
 )
 from .workio import (
     open_file,
+    new_file,
     save_file,
     file_extensions,
     has_unsaved_changes,
@@ -43,6 +44,7 @@ AYON_CONTEXT_CREATOR_IDENTIFIER = "io.ayon.create.context"
 
 class Cinema4DHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
     name = "cinema4d"
+    supports_new_workfile = True
 
     def install(self):
         # process path mapping
@@ -62,6 +64,9 @@ class Cinema4DHost(HostBase, IWorkfileHost, ILoadHost, IPublishHost):
 
     def open_workfile(self, filepath):
         return open_file(filepath)
+
+    def create_new_workfile(self, new_workfile_context):
+        new_file()
 
     def save_workfile(self, filepath=None):
         return save_file(filepath)
