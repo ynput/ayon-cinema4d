@@ -14,6 +14,13 @@ class CameraLoader(plugin.Cinema4DLoader):
     label = "Load Camera"
     order = -11
 
+    camera_types = {
+        # Camera
+        c4d.Ocamera,
+        # Redshift Camera
+        c4d.Orscamera
+    }
+
     def _merge_camera(self, filepath, doc=None):
         """Merge a camera from a file.
 
@@ -59,8 +66,9 @@ class CameraLoader(plugin.Cinema4DLoader):
         )
         assert result, "Making the camera editable failed."
         camera = result[0]
-        assert camera.GetTypeName() == "Camera", "No camera found in: {}".format(
-            filepath
+        assert camera.GetType() in self.camera_types, (
+            f"No camera found in: {filepath}. Got object type"
+            f" '{camera.GetTypeName()}' ({camera.GetType()})"
         )
 
         self.log.info("Loaded camera '%s' from %s", camera.GetName(), filepath)
@@ -119,7 +127,7 @@ class CameraLoader(plugin.Cinema4DLoader):
         camera_tags = None
         # There should be only 1 camera node here, remove it
         for obj in lib.get_objects_from_container(container_node):
-            if obj.GetTypeName() == "Camera":
+            if obj.GetType() in self.camera_types:
                 camera_name = obj.GetName()
                 camera_tags = obj.GetTags()
             obj.Remove()
