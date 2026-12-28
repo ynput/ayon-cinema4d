@@ -1,12 +1,12 @@
 import os
-from ayon_core.addon import AYONAddon, IHostAddon
+from ayon_core.addon import AYONAddon, IHostAddon, IPluginPaths
 
 from .version import __version__
 
 CINEMA4D_ADDON_ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
-class Cinema4DAddon(AYONAddon, IHostAddon):
+class Cinema4DAddon(AYONAddon, IHostAddon, IPluginPaths):
     name = "cinema4d"
     version = __version__
     host_name = "cinema4d"
@@ -44,3 +44,10 @@ class Cinema4DAddon(AYONAddon, IHostAddon):
 
     def get_workfile_extensions(self):
         return [".c4d"]
+
+    def get_loader_action_plugin_paths(self, host_name):
+        if host_name != self.host_name:
+            return []
+        return [
+            os.path.join(CINEMA4D_ADDON_ROOT, "plugins", "load_actions")
+        ]
